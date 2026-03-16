@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Color Pulse - Free HTML5 Game</title>
+  <meta name="description" content="Play Color Pulse - Tap to send color pulses that match on impact to increase multiplier combos.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0a1a">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Color Pulse - Free HTML5 Game">
+  <meta property="og:description" content="Tap to flip your shield and match incoming color orbs. How long can you survive?">
+  <meta property="og:url" content="https://balinti.github.io/color-pulse/">
+  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'%3E%3CdefinS%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230a0a2e'/%3E%3Cstop offset='100%25' stop-color='%231a0a3e'/%3E%3C/linearGradient%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff4488'/%3E%3Cstop offset='100%25' stop-color='%234488ff'/%3E%3C/linearGradient%3E%3C/definS%3E%3Crect width='1200' height='630' fill='url(%23bg)'/%3E%3Ccircle cx='600' cy='315' r='160' fill='none' stroke='url(%23g1)' stroke-width='8' opacity='0.8'/%3E%3Ccircle cx='600' cy='315' r='100' fill='none' stroke='%238844ff' stroke-width='4' opacity='0.6'/%3E%3Ccircle cx='600' cy='315' r='40' fill='%23ffffff' opacity='0.15'/%3E%3Ctext x='600' y='560' font-family='Arial,sans-serif' font-size='72' font-weight='bold' text-anchor='middle' fill='white' opacity='0.95'%3ECOLOR PULSE%3C/text%3E%3Ctext x='600' y='610' font-family='Arial,sans-serif' font-size='28' text-anchor='middle' fill='%23aaaacc' opacity='0.8'%3ETap. Match. Survive.%3C/text%3E%3C/svg%3E">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Color Pulse - Free HTML5 Game">
+  <meta name="twitter:description" content="Tap to flip your shield and match incoming color orbs. How long can you survive?">
+  <meta name="twitter:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'%3E%3CdefinS%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230a0a2e'/%3E%3Cstop offset='100%25' stop-color='%231a0a3e'/%3E%3C/linearGradient%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff4488'/%3E%3Cstop offset='100%25' stop-color='%234488ff'/%3E%3C/linearGradient%3E%3C/definS%3E%3Crect width='1200' height='630' fill='url(%23bg)'/%3E%3Ccircle cx='600' cy='315' r='160' fill='none' stroke='url(%23g1)' stroke-width='8' opacity='0.8'/%3E%3Ccircle cx='600' cy='315' r='100' fill='none' stroke='%238844ff' stroke-width='4' opacity='0.6'/%3E%3Ccircle cx='600' cy='315' r='40' fill='%23ffffff' opacity='0.15'/%3E%3Ctext x='600' y='560' font-family='Arial,sans-serif' font-size='72' font-weight='bold' text-anchor='middle' fill='white' opacity='0.95'%3ECOLOR PULSE%3C/text%3E%3Ctext x='600' y='610' font-family='Arial,sans-serif' font-size='28' text-anchor='middle' fill='%23aaaacc' opacity='0.8'%3ETap. Match. Survive.%3C/text%3E%3C/svg%3E">
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4099346100621490" crossorigin="anonymous"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #050510;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-start;
+      overflow-x: hidden;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    #game-wrap {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      touch-action: none;
+      cursor: pointer;
+    }
+    #about {
+      width: 100%;
+      max-width: 420px;
+      padding: 12px 16px 24px;
+      color: #556;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    #about summary {
+      cursor: pointer;
+      color: #778;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      user-select: none;
+      padding: 4px 0;
+    }
+    #about p { margin-top: 8px; }
+  </style>
+</head>
+<body>
+<div id="game-wrap">
+  <canvas id="gameCanvas"></canvas>
+  <details id="about">
+    <summary>About Color Pulse</summary>
+    <p>Color Pulse is a free hyper-casual HTML5 arcade game. Tap to flip your two-segment shield and match incoming color orbs before they hit the wrong side. Red triangles, blue circles, yellow stripes, and purple diamonds stream in from all directions. Build combos to charge your Pulse Meter and unleash a screen-clearing Color Pulse wave. Survive as long as you can with 3 hearts. Challenge friends by sharing your score link.</p>
+    <p>Keywords: color matching game, tap game, arcade puzzle, HTML5 game, canvas game, reaction game, color orb game, free browser game</p>
+  </details>
+</div>
+
+<script>
+(function() {
+'use strict';
+
+// ─── SEEDED RNG ────────────────────────────────────────────────────────────────
+function mulberry32(seed) {
+  return function() {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+// ─── URL PARAMS ───────────────────────────────────────────────────────────────
+const params = new URLSearchParams(location.search);
+const challengeScore = params.has('challenge') ? parseInt(params.get('challenge')) || 0 : 0;
+const urlSeed = params.has('seed') ? parseInt(params.get('seed')) : null;
+let gameSeed = urlSeed !== null ? urlSeed : Math.floor(Math.random() * 1000000);
+let rng = mulberry32(gameSeed);
+
+// ─── CANVAS SETUP ─────────────────────────────────────────────────────────────
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+const LOGICAL_W = 420;
+const LOGICAL_H = 680;
+const DPR = Math.min(window.devicePixelRatio || 1, 2.5);
+
+function resizeCanvas() {
+  const w = Math.min(window.innerWidth, LOGICAL_W);
+  const h = Math.min(window.innerHeight - 48, LOGICAL_H);
+  const scale = Math.min(w / LOGICAL_W, h / LOGICAL_H);
+  const cw = Math.round(LOGICAL_W * scale);
+  const ch = Math.round(LOGICAL_H * scale);
+  canvas.style.width = cw + 'px';
+  canvas.style.height = ch + 'px';
+  canvas.width = Math.round(LOGICAL_W * DPR);
+  canvas.height = Math.round(LOGICAL_H * DPR);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.scale(DPR, DPR);
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+// ─── CONSTANTS ────────────────────────────────────────────────────────────────
+const CX = LOGICAL_W / 2;
+const CY = LOGICAL_H / 2 + 20;
+const HUB_R = 28;
+const SHIELD_R = 52;
+const SHIELD_THICK = 14;
+const ORB_R = 18;
+const SPAWN_DIST = 260;
+
+const HS_KEY = 'cpfs_highscore';
+
+// Color config: [hsl, label, pattern]
+const TYPES = [
+  { name: 'red',    hsl: [0,   90, 60], pat: 'triangle', glyph: '▲' },
+  { name: 'blue',   hsl: [220, 90, 65], pat: 'circle',   glyph: '●' },
+  { name: 'yellow', hsl: [50,  95, 60], pat: 'stripe',   glyph: '≡' },
+  { name: 'purple', hsl: [280, 80, 65], pat: 'diamond',  glyph: '◆' },
+];
+
+function hsl(h, s, l, a = 1) {
+  return `hsla(${h},${s}%,${l}%,${a})`;
+}
+function typeColor(t, a = 1) {
+  return hsl(t.hsl[0], t.hsl[1], t.hsl[2], a);
+}
+
+// ─── PARTICLE POOL ────────────────────────────────────────────────────────────
+const POOL_SIZE = 300;
+const particlePool = [];
+let poolIdx = 0;
+
+for (let i = 0; i < POOL_SIZE; i++) {
+  particlePool.push({ active: false, x: 0, y: 0, vx: 0, vy: 0, life: 0, maxLife: 1, r: 4, hsl: [0,80,60], alpha: 1, type: 'dot' });
+}
+
+function spawnParticle(x, y, vx, vy, life, r, hslArr, type = 'dot') {
+  let p = particlePool[poolIdx % POOL_SIZE];
+  poolIdx++;
+  p.active = true;
+  p.x = x; p.y = y; p.vx = vx; p.vy = vy;
+  p.life = life; p.maxLife = life;
+  p.r = r; p.hsl = hslArr; p.type = type;
+}
+
+function spawnBurst(x, y, typeObj, count, speed = 4) {
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i / count) + rng() * 0.5;
+    const spd = speed * (0.5 + rng() * 0.8);
+    spawnParticle(x, y, Math.cos(angle) * spd, Math.sin(angle) * spd,
+      0.5 + rng() * 0.4, 3 + rng() * 4, typeObj.hsl, 'dot');
+  }
+}
+
+function spawnPulseRing(cx, cy, color) {
+  spawnParticle(cx, cy, 0, 0, 1.0, 0, color.hsl, 'ring');
+}
+
+// ─── GAME STATE ───────────────────────────────────────────────────────────────
+let state = 'start';
+let score = 0;
+let bestScore = parseInt(localStorage.getItem(HS_KEY) || '0');
+let hearts = 3;
+let combo = 1;
+let shieldFlipped = false; // false: left=types[0..1], right=types[2..3] (conceptually: left/right halves)
+
+// Shield: two halves. Each half shows one type index.
+// Left half index, right half index
+let shieldLeft = 0;  // type index
+let shieldRight = 2; // type index
+
+let pulseMeter = 0;
+const PULSE_MAX = 100;
+let pulseActive = false;
+let pulseRings = []; // { r, maxR, alpha, hsl }
+let pulseTimer = 0;
+
+let orbs = [];
+let spawnTimer = 0;
+let spawnInterval = 2.2; // seconds between spawns
+let gameTime = 0;
+
+let shakeX = 0, shakeY = 0;
+let shakeMag = 0, shakeDecay = 0;
+
+let vignetteAlpha = 0;
+let hitStopTimer = 0;
+
+let slowMoTimer = 0;
+const SLOWMO_DURATION = 1.5;
+const SLOWMO_SCALE = 0.25;
+
+let hueShift = 0;
+
+// Trail storage per orb
+// Stored in orb.trail = [{x,y}]
+
+// ─── SCREEN SHAKE ─────────────────────────────────────────────────────────────
+function triggerShake(mag, decay) {
+  shakeMag = Math.max(shakeMag, mag);
+  shakeDecay = decay;
+}
+
+function updateShake(dt) {
+  if (shakeMag > 0.1) {
+    shakeX = (rng() * 2 - 1) * shakeMag;
+    shakeY = (rng() * 2 - 1) * shakeMag;
+    shakeMag *= (1 - shakeDecay * dt * 60);
+  } else {
+    shakeMag = 0; shakeX = 0; shakeY = 0;
+  }
+}
+
+// ─── SHIELD CONFIG ────────────────────────────────────────────────────────────
+// Shield segments: left arc (PI to 2PI / 180deg to 360deg) and right arc (0 to PI)
+// Actually: left half = top-left + bottom-left, right = top-right + bottom-right
+// We'll define: left arc = 135deg to 225deg (pointing left), right arc = -45deg to 45deg (pointing right)
+// Orbs come from 8 directions; left/right halves catch accordingly
+// Simplified: left shield catches orbs from left side, right from right side
+// Shield angle spans: left = 90deg -> 270deg (the left half circle), right = -90deg -> 90deg
+
+// For matching: orb angle determines which shield half it approaches
+// If orb.angle (from center) is in left half (90..270 deg from east), left shield must match
+// else right shield must match
+
+// ─── ORB SPAWNING ─────────────────────────────────────────────────────────────
+function spawnOrb() {
+  // Random angle from center
+  const angle = rng() * Math.PI * 2;
+  const typeIdx = Math.floor(rng() * 4);
+  const isJammer = rng() < 0.06; // 6% jammer chance
+
+  // Telegraph glow distance
+  const telegraphDist = SPAWN_DIST + 20;
+
+  const spd = getOrbSpeed();
+
+  const orb = {
+    x: CX + Math.cos(angle) * telegraphDist,
+    y: CY + Math.sin(angle) * telegraphDist,
+    angle: angle,         // spawn angle from center
+    approachAngle: angle + Math.PI, // direction toward center
+    typeIdx: typeIdx,
+    type: TYPES[typeIdx],
+    speed: spd,
+    r: ORB_R,
+    trail: [],
+    telegraph: 1.0,       // flicker countdown (visual only, no game effect)
+    active: true,
+    hit: false,
+    isJammer: isJammer,
+    scale: 1,
+    feint: false,
+  };
+
+  // Feint blink (25-45s): visual blink, no pattern change
+  if (gameTime > 25 && rng() < 0.2) {
+    orb.feint = true;
+    orb.feintTimer = 0.4;
+  }
+
+  orbs.push(orb);
+}
+
+function getOrbSpeed() {
+  const t = gameTime;
+  if (t < 10)  return 80 + t * 2;
+  if (t < 25)  return 100 + (t - 10) * 4;
+  if (t < 45)  return 160 + (t - 25) * 2;
+  if (t < 70)  return 200 + (t - 45) * 1.5;
+  return 237 + Math.min((t - 70) * 0.5, 30);
+}
+
+function getSpawnInterval() {
+  const t = gameTime;
+  if (t < 10)  return 2.2;
+  if (t < 25)  return 2.2 - (t - 10) * 0.05;
+  if (t < 45)  return 1.45 - (t - 25) * 0.02;
+  if (t < 70)  return 1.05 - (t - 45) * 0.008;
+  return Math.max(0.55, 0.85 - (t - 70) * 0.004);
+}
+
+// ─── FLIP SHIELD ──────────────────────────────────────────────────────────────
+function flipShield() {
+  shieldFlipped = !shieldFlipped;
+  // Swap which type each half shows
+  let tmp = shieldLeft;
+  shieldLeft = shieldRight;
+  shieldRight = tmp;
+}
+
+// ─── CHECK ORB MATCH ──────────────────────────────────────────────────────────
+function getRequiredShieldIdx(orb) {
+  // Orb approaches from angle. Center is at CX, CY.
+  // approach angle from center to spawn = orb.angle
+  // Left half covers angles PI/2 .. 3PI/2 (left side)
+  // Normalize to check if orb comes from left or right
+  let a = orb.angle % (Math.PI * 2);
+  if (a < 0) a += Math.PI * 2;
+  // Left half: orb at angle 90..270 deg (approaches from right to left on screen)
+  const isLeft = (a > Math.PI * 0.5 && a < Math.PI * 1.5);
+  return isLeft ? shieldLeft : shieldRight;
+}
+
+function checkOrbHit(orb) {
+  const dist = Math.hypot(orb.x - CX, orb.y - CY);
+  if (dist < SHIELD_R + orb.r * 0.5) {
+    const required = getRequiredShieldIdx(orb);
+    if (required === orb.typeIdx) {
+      return 'correct';
+    } else {
+      return 'wrong';
+    }
+  }
+  return null;
+}
+
+// ─── PULSE CLEAR ──────────────────────────────────────────────────────────────
+function triggerPulse() {
+  pulseActive = true;
+  pulseTimer = 0;
+  slowMoTimer = SLOWMO_DURATION;
+
+  // Spawn big ring
+  pulseRings.push({ r: HUB_R + 10, maxR: SPAWN_DIST + 40, alpha: 1.0, hsl: [hueShift % 360, 90, 65] });
+
+  // Clear all orbs and give bonus
+  let bonus = orbs.filter(o => o.active && !o.hit).length * 10;
+  score += bonus + 50;
+  orbs = orbs.filter(o => !o.active || o.hit); // remove active unhit orbs
+
+  // Big burst
+  for (let i = 0; i < 40; i++) {
+    const angle = rng() * Math.PI * 2;
+    const spd = 3 + rng() * 7;
+    const hue = (hueShift + rng() * 120) % 360;
+    spawnParticle(CX, CY, Math.cos(angle) * spd, Math.sin(angle) * spd,
+      1.0 + rng() * 0.5, 4 + rng() * 5, [hue, 90, 65], 'dot');
+  }
+
+  pulseMeter = 0;
+  triggerShake(3, 0.12);
+}
+
+// ─── RESET GAME ───────────────────────────────────────────────────────────────
+function resetGame() {
+  // New seed each run
+  gameSeed = Math.floor(Math.random() * 1000000);
+  rng = mulberry32(gameSeed);
+
+  score = 0;
+  hearts = 3;
+  combo = 1;
+  shieldFlipped = false;
+  shieldLeft = 0;
+  shieldRight = 2;
+  pulseMeter = 0;
+  pulseActive = false;
+  pulseRings = [];
+  pulseTimer = 0;
+  orbs = [];
+  spawnTimer = 0;
+  spawnInterval = 2.2;
+  gameTime = 0;
+  shakeMag = 0;
+  vignetteAlpha = 0;
+  hitStopTimer = 0;
+  slowMoTimer = 0;
+  hueShift = 0;
+  poolIdx = 0;
+  particlePool.forEach(p => p.active = false);
+  state = 'playing';
+}
+
+// ─── INPUT ────────────────────────────────────────────────────────────────────
+canvas.addEventListener('pointerdown', handleInput);
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' || e.code === 'Enter') {
+    e.preventDefault();
+    handleInput();
+  }
+});
+
+function handleInput() {
+  if (state === 'start') {
+    resetGame();
+  } else if (state === 'playing') {
+    flipShield();
+    // Small flip particle
+    for (let i = 0; i < 8; i++) {
+      const a = rng() * Math.PI * 2;
+      spawnParticle(CX, CY, Math.cos(a) * 3, Math.sin(a) * 3, 0.3, 3, [hueShift % 360, 70, 70], 'dot');
+    }
+  } else if (state === 'gameover') {
+    // Check share button hit (drawn in canvas at CX, CY + 180, 120x36)
+    // We'll handle via click coordinates
+    resetGame();
+  }
+}
+
+// Share button hit detection for gameover screen
+canvas.addEventListener('pointerdown', (e) => {
+  if (state !== 'gameover') return;
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = LOGICAL_W / rect.width;
+  const scaleY = LOGICAL_H / rect.height;
+  const lx = (e.clientX - rect.left) * scaleX;
+  const ly = (e.clientY - rect.top) * scaleY;
+  const shareX = CX, shareY = CY + 195;
+  if (Math.abs(lx - shareX) < 70 && Math.abs(ly - shareY) < 22) {
+    e.stopImmediatePropagation();
+    doShare();
+  }
+});
+
+function doShare() {
+  const url = `https://balinti.github.io/color-pulse/?challenge=${score}&seed=${gameSeed}`;
+  const text = `I scored ${score} in Color Pulse! Can you beat me?`;
+  if (navigator.share) {
+    navigator.share({ title: 'Color Pulse', text, url }).catch(() => {});
+  } else {
+    navigator.clipboard.writeText(url).catch(() => {});
+    // Brief flash
+    vignetteAlpha = 0.3;
+  }
+}
+
+// ─── DRAW HELPERS ─────────────────────────────────────────────────────────────
+function drawPattern(ctx, pat, x, y, r, color, alpha = 1) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2.5;
+  const s = r * 0.55;
+  switch (pat) {
+    case 'triangle':
+      ctx.beginPath();
+      ctx.moveTo(x, y - s);
+      ctx.lineTo(x + s * 0.87, y + s * 0.5);
+      ctx.lineTo(x - s * 0.87, y + s * 0.5);
+      ctx.closePath();
+      ctx.fill();
+      break;
+    case 'circle':
+      ctx.beginPath();
+      ctx.arc(x, y, s * 0.7, 0, Math.PI * 2);
+      ctx.stroke();
+      break;
+    case 'stripe':
+      for (let i = -1; i <= 1; i++) {
+        ctx.beginPath();
+        ctx.moveTo(x - s * 0.7, y + i * s * 0.4);
+        ctx.lineTo(x + s * 0.7, y + i * s * 0.4);
+        ctx.stroke();
+      }
+      break;
+    case 'diamond':
+      ctx.beginPath();
+      ctx.moveTo(x, y - s);
+      ctx.lineTo(x + s * 0.6, y);
+      ctx.lineTo(x, y + s);
+      ctx.lineTo(x - s * 0.6, y);
+      ctx.closePath();
+      ctx.stroke();
+      break;
+  }
+  ctx.restore();
+}
+
+function drawOrb(orb) {
+  if (!orb.active) return;
+  ctx.save();
+
+  const t = orb.type;
+  const baseColor = typeColor(t);
+
+  // Draw trail
+  if (orb.trail.length > 1) {
+    for (let i = 0; i < orb.trail.length - 1; i++) {
+      const tp = orb.trail[i];
+      const alpha = (i / orb.trail.length) * 0.25;
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = typeColor(t, 1);
+      ctx.beginPath();
+      ctx.arc(tp.x, tp.y, orb.r * (i / orb.trail.length) * 0.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1;
+
+  // Feint flicker
+  let orbAlpha = 1;
+  if (orb.feint && orb.feintTimer > 0) {
+    orbAlpha = 0.3 + 0.7 * Math.abs(Math.sin(orb.feintTimer * 20));
+  }
+
+  // Fake glow: two passes
+  ctx.globalAlpha = orbAlpha * 0.35;
+  ctx.fillStyle = typeColor(t, 1);
+  ctx.beginPath();
+  ctx.arc(orb.x, orb.y, orb.r * 1.7 * orb.scale, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.globalAlpha = orbAlpha;
+
+  // Orb body
+  ctx.fillStyle = orb.isJammer ? hsl(0, 0, 20) : typeColor(t, 0.2);
+  ctx.beginPath();
+  ctx.arc(orb.x, orb.y, orb.r * orb.scale, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = orb.isJammer ? '#ff2244' : baseColor;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.arc(orb.x, orb.y, orb.r * orb.scale, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Pattern icon
+  if (!orb.isJammer) {
+    drawPattern(ctx, t.pat, orb.x, orb.y, orb.r * orb.scale, '#fff', orbAlpha * 0.9);
+  } else {
+    // Jammer: "J" label
+    ctx.globalAlpha = orbAlpha;
+    ctx.fillStyle = '#ff2244';
+    ctx.font = `bold ${orb.r * 0.9}px Arial`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('J', orb.x, orb.y);
+  }
+
+  ctx.restore();
+}
+
+function drawShield() {
+  // Two arcs around hub
+  // Left: arc from 90deg to 270deg (π/2 to 3π/2)
+  // Right: arc from 270deg to 90deg going through 0 (3π/2 to 5π/2)
+  const leftStart = Math.PI * 0.55;
+  const leftEnd = Math.PI * 1.45;
+  const rightStart = Math.PI * 1.55;
+  const rightEnd = Math.PI * 2.45;
+
+  const lt = TYPES[shieldLeft];
+  const rt = TYPES[shieldRight];
+
+  // Left shield
+  ctx.save();
+  ctx.lineWidth = SHIELD_THICK;
+  ctx.lineCap = 'round';
+
+  // Fake glow left
+  ctx.globalAlpha = 0.3;
+  ctx.strokeStyle = typeColor(lt);
+  ctx.lineWidth = SHIELD_THICK + 10;
+  ctx.beginPath();
+  ctx.arc(CX, CY, SHIELD_R, leftStart, leftEnd);
+  ctx.stroke();
+
+  ctx.globalAlpha = 1;
+  ctx.lineWidth = SHIELD_THICK;
+  ctx.strokeStyle = typeColor(lt);
+  ctx.beginPath();
+  ctx.arc(CX, CY, SHIELD_R, leftStart, leftEnd);
+  ctx.stroke();
+
+  // Pattern on left shield
+  const leftMidAngle = (leftStart + leftEnd) / 2;
+  const lpx = CX + Math.cos(leftMidAngle) * SHIELD_R;
+  const lpy = CY + Math.sin(leftMidAngle) * SHIELD_R;
+  drawPattern(ctx, lt.pat, lpx, lpy, SHIELD_THICK * 0.7, '#fff', 0.85);
+
+  // Right shield glow
+  ctx.globalAlpha = 0.3;
+  ctx.strokeStyle = typeColor(rt);
+  ctx.lineWidth = SHIELD_THICK + 10;
+  ctx.beginPath();
+  ctx.arc(CX, CY, SHIELD_R, rightStart, rightEnd);
+  ctx.stroke();
+
+  ctx.globalAlpha = 1;
+  ctx.lineWidth = SHIELD_THICK;
+  ctx.strokeStyle = typeColor(rt);
+  ctx.beginPath();
+  ctx.arc(CX, CY, SHIELD_R, rightStart, rightEnd);
+  ctx.stroke();
+
+  // Pattern on right shield
+  const rightMidAngle = (rightStart + rightEnd) / 2;
+  const rpx = CX + Math.cos(rightMidAngle) * SHIELD_R;
+  const rpy = CY + Math.sin(rightMidAngle) * SHIELD_R;
+  drawPattern(ctx, rt.pat, rpx, rpy, SHIELD_THICK * 0.7, '#fff', 0.85);
+
+  ctx.restore();
+}
+
+function drawHub() {
+  ctx.save();
+  // Hub glow
+  const hue = hueShift % 360;
+  ctx.globalAlpha = 0.2;
+  ctx.fillStyle = hsl(hue, 70, 60);
+  ctx.beginPath();
+  ctx.arc(CX, CY, HUB_R + 10, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = hsl(hue, 50, 15);
+  ctx.beginPath();
+  ctx.arc(CX, CY, HUB_R, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = hsl(hue, 70, 55);
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(CX, CY, HUB_R, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawPulseMeter() {
+  const mx = CX, my = CY + SHIELD_R + 40;
+  const w = 100, h = 8;
+  ctx.save();
+
+  // Background
+  ctx.fillStyle = 'rgba(255,255,255,0.08)';
+  ctx.beginPath();
+  ctx.roundRect(mx - w/2, my - h/2, w, h, 4);
+  ctx.fill();
+
+  // Fill
+  const pct = pulseMeter / PULSE_MAX;
+  if (pct > 0) {
+    const fillHue = hueShift % 360;
+    const grad = ctx.createLinearGradient(mx - w/2, 0, mx - w/2 + w * pct, 0);
+    grad.addColorStop(0, hsl(fillHue, 90, 55));
+    grad.addColorStop(1, hsl((fillHue + 60) % 360, 90, 65));
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.roundRect(mx - w/2, my - h/2, w * pct, h, 4);
+    ctx.fill();
+  }
+
+  // Label
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.font = '9px Arial';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.fillText('PULSE', mx, my + h/2 + 3);
+
+  ctx.restore();
+}
+
+function drawHUD() {
+  ctx.save();
+
+  // Score
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 32px Arial';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.fillText(score, CX, 18);
+
+  // Best
+  ctx.fillStyle = 'rgba(255,255,255,0.35)';
+  ctx.font = '11px Arial';
+  ctx.fillText('BEST ' + bestScore, CX, 54);
+
+  // Hearts
+  const heartY = 20;
+  for (let i = 0; i < 3; i++) {
+    const hx = 30 + i * 26;
+    ctx.font = '18px Arial';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.globalAlpha = i < hearts ? 1 : 0.2;
+    ctx.fillStyle = '#ff4466';
+    ctx.fillText('♥', hx, heartY);
+  }
+
+  // Combo
+  if (combo > 1) {
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = hsl(hueShift % 360, 90, 70);
+    ctx.font = `bold ${14 + combo}px Arial`;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'top';
+    ctx.fillText(`×${combo}`, LOGICAL_W - 16, 20);
+  }
+
+  // Challenge badge
+  if (challengeScore > 0) {
+    ctx.globalAlpha = 0.8;
+    ctx.fillStyle = hsl(50, 90, 60);
+    ctx.font = '11px Arial';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'top';
+    ctx.fillText(`BEAT: ${challengeScore}`, LOGICAL_W - 16, 42);
+  }
+
+  ctx.restore();
+}
+
+function drawParticles() {
+  ctx.save();
+  for (let i = 0; i < POOL_SIZE; i++) {
+    const p = particlePool[i];
+    if (!p.active) continue;
+    const lifeRatio = p.life / p.maxLife;
+
+    if (p.type === 'ring') {
+      const r = p.r;
+      ctx.globalAlpha = lifeRatio * 0.8;
+      ctx.strokeStyle = hsl(p.hsl[0], p.hsl[1], p.hsl[2]);
+      ctx.lineWidth = 3 * lifeRatio;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.stroke();
+    } else {
+      ctx.globalAlpha = lifeRatio * 0.9;
+      ctx.fillStyle = hsl(p.hsl[0], p.hsl[1], p.hsl[2]);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * lifeRatio, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+function drawBackground() {
+  const grad = ctx.createRadialGradient(CX, CY, 0, CX, CY, LOGICAL_H * 0.7);
+  grad.addColorStop(0, hsl((hueShift + 220) % 360, 30, 8));
+  grad.addColorStop(1, '#050510');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+}
+
+function drawPulseRings() {
+  ctx.save();
+  for (const ring of pulseRings) {
+    ctx.globalAlpha = ring.alpha * 0.7;
+    ctx.strokeStyle = hsl(ring.hsl[0], ring.hsl[1], ring.hsl[2]);
+    ctx.lineWidth = 4 * ring.alpha;
+    ctx.beginPath();
+    ctx.arc(CX, CY, ring.r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawStartScreen() {
+  // Dark overlay
+  ctx.save();
+  ctx.fillStyle = 'rgba(5,5,16,0.85)';
+  ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+  // Title
+  const titleY = LOGICAL_H * 0.3;
+  ctx.fillStyle = hsl(hueShift % 360, 80, 70);
+  ctx.font = 'bold 42px Arial';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('COLOR', CX, titleY - 24);
+  ctx.fillStyle = hsl((hueShift + 60) % 360, 80, 70);
+  ctx.fillText('PULSE', CX, titleY + 24);
+
+  // Sub
+  ctx.fillStyle = 'rgba(255,255,255,0.6)';
+  ctx.font = '14px Arial';
+  ctx.fillText('FLIP SHIELD ▶ MATCH ORBS ▶ SURVIVE', CX, titleY + 70);
+
+  // Instructions
+  ctx.fillStyle = 'rgba(255,255,255,0.35)';
+  ctx.font = '12px Arial';
+  ctx.fillText('Tap / Space to flip shield', CX, titleY + 100);
+
+  // Challenge banner
+  if (challengeScore > 0) {
+    ctx.fillStyle = hsl(50, 90, 60);
+    ctx.font = 'bold 14px Arial';
+    ctx.fillText(`Challenge: Beat ${challengeScore}!`, CX, titleY + 128);
+  }
+
+  // Type legend
+  const legendY = LOGICAL_H * 0.65;
+  ctx.fillStyle = 'rgba(255,255,255,0.4)';
+  ctx.font = '11px Arial';
+  ctx.fillText('COLOR GUIDE', CX, legendY - 16);
+  TYPES.forEach((t, i) => {
+    const lx = CX - 70 + i * 46;
+    ctx.fillStyle = typeColor(t, 0.9);
+    ctx.font = 'bold 10px Arial';
+    ctx.fillText(t.name.toUpperCase(), lx, legendY + 4);
+    drawPattern(ctx, t.pat, lx, legendY + 22, 14, typeColor(t), 0.8);
+  });
+
+  // Tap to start
+  const pulse = 0.7 + 0.3 * Math.sin(Date.now() * 0.003);
+  ctx.fillStyle = `rgba(255,255,255,${pulse})`;
+  ctx.font = 'bold 16px Arial';
+  ctx.fillText('TAP TO START', CX, LOGICAL_H * 0.85);
+
+  ctx.restore();
+}
+
+function drawGameOverScreen() {
+  ctx.save();
+  ctx.fillStyle = 'rgba(5,5,16,0.88)';
+  ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+  const midY = CY - 40;
+
+  ctx.fillStyle = '#ff4466';
+  ctx.font = 'bold 28px Arial';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('GAME OVER', CX, midY - 60);
+
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 52px Arial';
+  ctx.fillText(score, CX, midY);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.4)';
+  ctx.font = '14px Arial';
+  ctx.fillText('SCORE', CX, midY + 34);
+
+  if (score >= bestScore && score > 0) {
+    ctx.fillStyle = hsl(50, 95, 65);
+    ctx.font = 'bold 13px Arial';
+    ctx.fillText('✦ NEW BEST ✦', CX, midY + 56);
+  } else {
+    ctx.fillStyle = 'rgba(255,255,255,0.3)';
+    ctx.font = '13px Arial';
+    ctx.fillText('BEST: ' + bestScore, CX, midY + 56);
+  }
+
+  if (challengeScore > 0) {
+    const beat = score > challengeScore;
+    ctx.fillStyle = beat ? hsl(120, 80, 60) : hsl(0, 80, 60);
+    ctx.font = 'bold 13px Arial';
+    ctx.fillText(beat ? `✓ BEAT CHALLENGE (${challengeScore})!` : `✗ Challenge was ${challengeScore}`, CX, midY + 80);
+  }
+
+  // Share button
+  const shareY = midY + 195;
+  ctx.fillStyle = hsl((hueShift + 30) % 360, 70, 45);
+  ctx.beginPath();
+  ctx.roundRect(CX - 70, shareY - 20, 140, 38, 8);
+  ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 13px Arial';
+  ctx.fillText('⬆ SHARE SCORE', CX, shareY);
+
+  // Tap to retry
+  const pulse = 0.6 + 0.4 * Math.sin(Date.now() * 0.003);
+  ctx.fillStyle = `rgba(255,255,255,${pulse})`;
+  ctx.font = '14px Arial';
+  ctx.fillText('TAP ANYWHERE TO RETRY', CX, midY + 250);
+
+  ctx.restore();
+}
+
+function drawVignette() {
+  if (vignetteAlpha <= 0.01) return;
+  ctx.save();
+  const grad = ctx.createRadialGradient(CX, CY, LOGICAL_W * 0.2, CX, CY, LOGICAL_W * 0.8);
+  grad.addColorStop(0, `rgba(180,0,30,0)`);
+  grad.addColorStop(1, `rgba(180,0,30,${vignetteAlpha})`);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+  ctx.restore();
+}
+
+// ─── GAME LOOP ────────────────────────────────────────────────────────────────
+let lastTime = 0;
+
+function update(timestamp) {
+  let rawDt = (timestamp - lastTime) / 1000;
+  lastTime = timestamp;
+  if (rawDt > 0.033) rawDt = 0.033;
+
+  hueShift += rawDt * 18;
+
+  if (state === 'start' || state === 'gameover') {
+    // Just animate background particles
+    updateParticles(rawDt);
+    requestAnimationFrame(render);
+    requestAnimationFrame(loop);
+    return;
+  }
+
+  // Slowmo
+  const timeScale = slowMoTimer > 0 ? SLOWMO_SCALE : 1;
+  const dt = rawDt * timeScale;
+  if (slowMoTimer > 0) slowMoTimer -= rawDt;
+
+  // Hit stop
+  if (hitStopTimer > 0) {
+    hitStopTimer -= rawDt;
+    requestAnimationFrame(render);
+    requestAnimationFrame(loop);
+    return;
+  }
+
+  gameTime += dt;
+
+  // Spawn
+  spawnTimer += dt;
+  spawnInterval = getSpawnInterval();
+
+  // Burst waves after 70s
+  const maxOrbs = gameTime > 70 ? 3 : (gameTime > 45 ? 2 : 1);
+  if (spawnTimer >= spawnInterval) {
+    spawnTimer = 0;
+    const toSpawn = Math.floor(rng() * maxOrbs) + 1;
+    for (let s = 0; s < toSpawn; s++) {
+      spawnOrb();
+    }
+  }
+
+  // Update orbs
+  for (let i = orbs.length - 1; i >= 0; i--) {
+    const orb = orbs[i];
+    if (!orb.active) { orbs.splice(i, 1); continue; }
+
+    // Move toward center
+    const dx = CX - orb.x;
+    const dy = CY - orb.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist > 0) {
+      orb.x += (dx / dist) * orb.speed * dt;
+      orb.y += (dy / dist) * orb.speed * dt;
+    }
+
+    // Trail
+    orb.trail.push({ x: orb.x, y: orb.y });
+    if (orb.trail.length > 8) orb.trail.shift();
+
+    // Feint
+    if (orb.feint && orb.feintTimer > 0) {
+      orb.feintTimer -= dt;
+    }
+
+    // Check hit
+    const result = checkOrbHit(orb);
+    if (result === 'correct') {
+      orb.active = false;
+      const pts = 10 * combo;
+      score += pts;
+      combo = Math.min(combo + 1, 8);
+
+      // Pulse charge
+      pulseMeter = Math.min(pulseMeter + (orb.isJammer ? 0 : 15), PULSE_MAX);
+      if (pulseMeter >= PULSE_MAX && !pulseActive) {
+        triggerPulse();
+      }
+
+      spawnBurst(orb.x, orb.y, orb.type, 12, 5);
+      triggerShake(1.5, 0.15);
+      hitStopTimer = 0.04;
+
+      // Score pop particle (visual)
+      spawnParticle(orb.x, orb.y - 10, 0, -25, 0.6, 6, [50, 95, 65], 'dot');
+
+    } else if (result === 'wrong') {
+      orb.active = false;
+      hearts--;
+      combo = 1;
+
+      if (orb.isJammer) pulseMeter = Math.max(0, pulseMeter - 25);
+
+      spawnBurst(orb.x, orb.y, { hsl: [0, 80, 55] }, 15, 6);
+      triggerShake(5, 0.18);
+      vignetteAlpha = 0.55;
+      hitStopTimer = 0.08;
+
+      if (hearts <= 0) {
+        state = 'gameover';
+        if (score > bestScore) {
+          bestScore = score;
+          localStorage.setItem(HS_KEY, bestScore);
+        }
+        triggerShake(8, 0.1);
+      }
+    }
+
+    // Past center (missed, already handled or orb flew through)
+    if (dist < 5 && orb.active) {
+      // Orb missed — treat as wrong (shouldn't happen much due to speed, but safety)
+      orb.active = false;
+    }
+  }
+
+  // Pulse rings
+  for (let i = pulseRings.length - 1; i >= 0; i--) {
+    const ring = pulseRings[i];
+    ring.r += 280 * dt;
+    ring.alpha -= dt * 1.4;
+    if (ring.alpha <= 0) pulseRings.splice(i, 1);
+  }
+
+  // Decay
+  vignetteAlpha = Math.max(0, vignetteAlpha - rawDt * 2.5);
+  updateShake(rawDt);
+  updateParticles(rawDt);
+
+  requestAnimationFrame(render);
+}
+
+function updateParticles(dt) {
+  for (let i = 0; i < POOL_SIZE; i++) {
+    const p = particlePool[i];
+    if (!p.active) continue;
+    if (p.type === 'ring') {
+      p.r += 180 * dt;
+    } else {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.1;
+      p.vx *= 0.96;
+    }
+    p.life -= dt;
+    if (p.life <= 0) p.active = false;
+  }
+}
+
+function render() {
+  ctx.save();
+  ctx.translate(shakeX, shakeY);
+
+  drawBackground();
+
+  if (state === 'playing') {
+    drawPulseRings();
+    drawShield();
+    drawHub();
+    for (const orb of orbs) drawOrb(orb);
+    drawParticles();
+    drawPulseMeter();
+    drawHUD();
+    drawVignette();
+  } else if (state === 'start') {
+    // Animate some drifting orbs behind
+    drawParticles();
+    drawStartScreen();
+  } else if (state === 'gameover') {
+    drawParticles();
+    drawGameOverScreen();
+    drawVignette();
+  }
+
+  ctx.restore();
+}
+
+function loop(timestamp) {
+  update(timestamp);
+  requestAnimationFrame(loop);
+}
+
+// Init start particles
+function spawnStartParticles() {
+  for (let i = 0; i < 25; i++) {
+    const angle = rng() * Math.PI * 2;
+    const dist2 = 60 + rng() * 200;
+    const x = CX + Math.cos(angle) * dist2;
+    const y = CY + Math.sin(angle) * dist2;
+    const hue = rng() * 360;
+    spawnParticle(x, y, (rng() - 0.5) * 0.5, (rng() - 0.5) * 0.5,
+      3 + rng() * 5, 3 + rng() * 4, [hue, 80, 65], 'dot');
+  }
+}
+
+spawnStartParticles();
+setInterval(spawnStartParticles, 2000);
+
+requestAnimationFrame((ts) => { lastTime = ts; loop(ts); });
+
+})();
+</script>
+</body>
+</html>
